@@ -22,3 +22,9 @@ def test_different_inputs():
     Test that different inputs produce different hashes (usually).
     """
     assert hash_feature("Istanbul") != hash_feature("Izmir")
+
+def test_hashing_is_stable_across_runs():
+    """
+    Test that the bucket does not change between processes or restarts.
+    """
+    assert hash_feature("Istanbul") == 691
